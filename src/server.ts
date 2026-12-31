@@ -2,7 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { handleAiRequest } from "./server/api/ai";
+// AI assistant endpoint is temporarily disabled; handler kept in src/server/api/ai.ts.
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -58,7 +58,10 @@ export default {
       const pathname = (rawPath.split("?")[0] ?? "").replace(/\/+$/, "") || "/";
 
       if (pathname === "/api/ai" || pathname.endsWith("/api/ai")) {
-        return await handleAiRequest(request);
+        return new Response(JSON.stringify({ error: "Not found" }), {
+          status: 404,
+          headers: { "content-type": "application/json; charset=utf-8" },
+        });
       }
 
       const handler = await getServerEntry();

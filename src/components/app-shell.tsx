@@ -45,7 +45,7 @@ import { useBackupReminderStatus } from "@/hooks/use-weekly-backup";
 import { useAppBadge } from "@/hooks/use-app-badge";
 import { useAuth } from "@/auth/auth-context";
 import { dispatchOpenAddModal } from "@/hooks/use-shortcuts";
-import { AiAssistantTrigger } from "@/components/ai/ai-assistant-drawer";
+// AI assistant is temporarily disabled; source kept in src/components/ai/.
 
 /**
  * Nav item definitions use translation key references rather than hardcoded
@@ -465,7 +465,7 @@ function Shell({ children }: { children: ReactNode }) {
         </div>
       </main>
 
-      {/* Floating Action Buttons Container: Vertically stacked AI Assistant trigger & creation FAB */}
+      {/* Floating Action Buttons Container */}
       <div
         className={cn(
           "fixed end-4 z-40 flex flex-col items-center gap-3 transition-all duration-300",
@@ -473,8 +473,6 @@ function Shell({ children }: { children: ReactNode }) {
           "md:bottom-6 md:end-6",
         )}
       >
-        <AiAssistantTrigger />
-
         {fabConfig && (
           <button
             type="button"

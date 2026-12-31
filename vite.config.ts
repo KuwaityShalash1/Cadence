@@ -59,7 +59,8 @@ export default defineConfig(({ command }) => ({
   },
   plugins: [
     tailwindcss(),
-    aiDevMiddlewarePlugin(),
+    // AI dev middleware temporarily disabled; plugin definition kept above.
+    // aiDevMiddlewarePlugin(),
     tanstackStart({
       server: { entry: "server" },
     }),
